@@ -15,7 +15,7 @@ const highlightCards: HighlightCard[] = [
   {
     value: '3',
     label: 'COMPANIES WORKED WITH',
-    supporting: 'Softvence Ltd., Hilnex IT Ltd., and Concord Group of Companies',
+    supporting: 'Softvence IT Ltd., Hilnex IT Ltd., and Concord Group of Companies',
   },
   {
     value: 'Full Stack',
@@ -25,7 +25,7 @@ const highlightCards: HighlightCard[] = [
   {
     value: '1+ Year',
     label: 'SOFTVENCE EXPERIENCE',
-    supporting: 'Professional Web Developer at Softvence Ltd.',
+    supporting: 'Professional Web Developer at Softvence IT Ltd.',
     valueColor: 'text-emerald-400',
   },
 ];

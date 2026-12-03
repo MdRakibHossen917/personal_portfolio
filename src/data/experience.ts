@@ -4,7 +4,7 @@ export const experiences: Experience[] = [
   {
     id: 'softvence',
     badge: '1+ Year',
-    company: 'Softvence Ltd.',
+    company: 'Softvence IT Ltd.',
     position: 'Web Developer',
     description:
       'Developed and maintained scalable web applications, implemented responsive frontend interfaces, integrated application workflows, and collaborated on real-world client projects to deliver reliable, user-focused digital solutions.',
