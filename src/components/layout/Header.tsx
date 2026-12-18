@@ -218,16 +218,6 @@ export default function Header() {
         </div>
       </Container>
 
-      {/* Animated Blue Light Stream along Navbar Bottom Border */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-[1px] left-0 right-0 h-[2px] overflow-hidden"
-      >
-        <div className="animate-water-drop flex h-full items-center">
-          <div className="h-[2px] w-10 sm:w-14 bg-gradient-to-r from-transparent via-blue-500 to-sky-300 shadow-[0_0_8px_rgba(59,130,246,0.8),0_0_3px_#38bdf8]" />
-        </div>
-      </div>
-
       {/* Mobile & Tablet Navigation Drawer */}
       {mobileMenuOpen && (
         <div
