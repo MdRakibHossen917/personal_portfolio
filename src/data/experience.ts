@@ -8,7 +8,14 @@ export const experiences: Experience[] = [
     position: 'Web Developer',
     description:
       'Developed and maintained scalable web applications, implemented responsive frontend interfaces, integrated application workflows, and collaborated on real-world client projects to deliver reliable, user-focused digital solutions.',
-    technologies: ['React.js', 'Tailwind CSS', 'Bubble.io', 'Web Development'],
+    technologies: [
+      'Next.js',
+      'React.js',
+      'Tailwind CSS',
+      'Bubble.io',
+      'Webflow',
+      'Web Development',
+    ],
   },
   {
     id: 'hilnex',
@@ -17,7 +24,16 @@ export const experiences: Experience[] = [
     position: 'Frontend Developer',
     description:
       'Developed responsive user interfaces, transformed UI designs into functional web pages, and focused on delivering accessible, consistent experiences across desktop, tablet, and mobile devices.',
-    technologies: ['JavaScript', 'HTML5 / CSS3', 'React', 'Responsive Design'],
+    technologies: [
+      'JavaScript',
+      'HTML5 / CSS3',
+      'React',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'MySQL',
+      'Responsive Design',
+    ],
   },
   {
     id: 'concord',
@@ -26,6 +42,15 @@ export const experiences: Experience[] = [
     position: 'Intern',
     description:
       'Gained practical experience in a professional workplace, supported assigned technical tasks, collaborated with team members, and developed an understanding of professional development processes and team workflows.',
-    technologies: ['Technical Fundamentals', 'Team Collaboration', 'Professional Workflows'],
+    technologies: [
+      '.NET',
+      'SQL',
+      'HTML',
+      'CSS',
+      'Bootstrap',
+      'Technical Fundamentals',
+      'Team Collaboration',
+      'Professional Workflows',
+    ],
   },
 ];
