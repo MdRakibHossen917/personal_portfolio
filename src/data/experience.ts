@@ -14,6 +14,7 @@ export const experiences: Experience[] = [
       'Tailwind CSS',
       'Bubble.io',
       'Webflow',
+      'Frontend Development',
       'Web Development',
     ],
   },
@@ -50,7 +51,6 @@ export const experiences: Experience[] = [
       'Bootstrap',
       'Technical Fundamentals',
       'Team Collaboration',
-      'Professional Workflows',
     ],
   },
 ];
