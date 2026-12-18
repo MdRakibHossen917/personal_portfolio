@@ -12,7 +12,7 @@ export const experiences: Experience[] = [
   },
   {
     id: 'hilnex',
-    badge: 'Professional Experience',
+    badge: '8 Months',
     company: 'Hilnex IT Ltd.',
     position: 'Frontend Developer',
     description:
@@ -21,7 +21,7 @@ export const experiences: Experience[] = [
   },
   {
     id: 'concord',
-    badge: 'Internship',
+    badge: '3 Months',
     company: 'Concord Group of Companies',
     position: 'Intern',
     description:

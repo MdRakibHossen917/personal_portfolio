@@ -26,7 +26,7 @@ export const skillCategories: SkillCategory[] = [
     iconName: 'database',
     iconBg: 'bg-[#EEF2FF]',
     iconColor: 'text-primary',
-    skills: ['MongoDB', 'Mongoose ODM', 'Aggregation Pipelines', 'CRUD Operations'],
+    skills: ['MongoDB', 'MySQL', 'Mongoose ODM', 'Aggregation Pipelines', 'CRUD Operations'],
   },
   {
     id: 'nocode',
