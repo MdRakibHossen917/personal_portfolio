@@ -1,75 +1,27 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
 import { Download, Menu, X } from 'lucide-react';
 import Container from './Container';
+import SectionLink from '@/components/navigation/SectionLink';
+import { useSectionNavigation } from '@/components/navigation/SectionNavigationProvider';
 import { navItems } from '@/data/navigation';
 
 export default function Header() {
-  const [activeSection, setActiveSection] = useState('hero');
+  const { activeSection } = useSectionNavigation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const isManualScrollRef = useRef(false);
-  const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
-
-      // Skip scroll-spy update during programmatic smooth scrolling from a nav click
-      if (isManualScrollRef.current) {
-        return;
-      }
-
-      const scrollY = window.scrollY;
-      const windowHeight = window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
-
-      // 1. If near the top, always hero
-      if (scrollY < 80) {
-        setActiveSection('hero');
-        return;
-      }
-
-      // 2. If scrolled near the bottom of the page, always activate contact (last section)
-      if (windowHeight + scrollY >= documentHeight - 60) {
-        setActiveSection('contact');
-        return;
-      }
-
-      // 3. Check section visibility relative to sticky header threshold (~140px)
-      const sectionIds = [
-        'hero',
-        'about',
-        'experience',
-        'skills',
-        'projects',
-        'services',
-        'contact',
-      ];
-
-      for (let i = sectionIds.length - 1; i >= 0; i--) {
-        const sectionId = sectionIds[i];
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 140) {
-            setActiveSection(sectionId);
-            break;
-          }
-        }
-      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      if (scrollTimeoutRef.current) {
-        clearTimeout(scrollTimeoutRef.current);
-      }
     };
   }, []);
 
@@ -93,40 +45,6 @@ export default function Header() {
     };
   }, [mobileMenuOpen]);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    setMobileMenuOpen(false);
-    const id = href.replace('/#', '');
-    setActiveSection(id);
-
-    if (window.location.pathname === '/' || window.location.pathname === '') {
-      e.preventDefault();
-
-      // Temporarily disable scroll-spy while smooth scrolling to target
-      isManualScrollRef.current = true;
-      if (scrollTimeoutRef.current) {
-        clearTimeout(scrollTimeoutRef.current);
-      }
-
-      const element = document.getElementById(id);
-      if (element) {
-        const headerOffset = 76;
-        const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.scrollY - headerOffset;
-
-        window.scrollTo({
-          top: id === 'hero' ? 0 : offsetPosition,
-          behavior: 'smooth',
-        });
-
-        window.history.pushState(null, '', href);
-      }
-
-      scrollTimeoutRef.current = setTimeout(() => {
-        isManualScrollRef.current = false;
-      }, 900);
-    }
-  };
-
   return (
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-200 border-b ${
@@ -138,11 +56,11 @@ export default function Header() {
       <Container>
         <div className="mx-auto flex h-[76px] w-full max-w-[1400px] items-center justify-between">
           {/* Left — Brand Logo */}
-          <Link
-            href="/#hero"
+          <SectionLink
+            href="/"
             aria-label="Md Rakib Hossen - Home"
             className="group flex items-center transition-opacity hover:opacity-90"
-            onClick={(e) => handleNavClick(e, '/#hero')}
+            onNavigate={() => setMobileMenuOpen(false)}
           >
             <Image
               src="/images/logo.png"
@@ -152,19 +70,18 @@ export default function Header() {
               priority
               className="h-8 w-auto object-contain"
             />
-          </Link>
+          </SectionLink>
 
           {/* Center — Desktop Navigation */}
           <nav aria-label="Main Navigation" className="hidden lg:flex items-center gap-7 xl:gap-8">
             {navItems.map((item) => {
-              const sectionId = item.href.replace('/#', '');
-              const isActive = activeSection === sectionId;
+              const isActive = activeSection === item.id;
 
               return (
-                <Link
+                <SectionLink
                   key={item.href}
                   href={item.href}
-                  onClick={(e) => handleNavClick(e, item.href)}
+                  onNavigate={() => setMobileMenuOpen(false)}
                   className={`relative text-[14px] font-medium transition-colors duration-200 ${
                     isActive ? 'text-primary font-semibold' : 'text-slate-600 hover:text-slate-900'
                   }`}
@@ -173,7 +90,7 @@ export default function Header() {
                   {isActive && (
                     <span className="absolute -bottom-1.5 left-0 right-0 h-0.5 rounded-full bg-primary" />
                   )}
-                </Link>
+                </SectionLink>
               );
             })}
           </nav>
@@ -233,14 +150,13 @@ export default function Header() {
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
               {navItems.map((item) => {
-                const sectionId = item.href.replace('/#', '');
-                const isActive = activeSection === sectionId;
+                const isActive = activeSection === item.id;
 
                 return (
-                  <Link
+                  <SectionLink
                     key={item.href}
                     href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
+                    onNavigate={() => setMobileMenuOpen(false)}
                     className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 text-base font-medium transition-colors ${
                       isActive
                         ? 'bg-primary/10 text-primary font-semibold'
@@ -249,7 +165,7 @@ export default function Header() {
                   >
                     <span>{item.label}</span>
                     {isActive && <span className="h-2 w-2 rounded-full bg-primary" />}
-                  </Link>
+                  </SectionLink>
                 );
               })}
             </nav>

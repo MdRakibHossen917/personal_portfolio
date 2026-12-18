@@ -3,6 +3,7 @@ import { Inter, Sora, JetBrains_Mono } from 'next/font/google';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import StructuredData from '@/components/seo/StructuredData';
+import { SectionNavigationProvider } from '@/components/navigation/SectionNavigationProvider';
 import './globals.css';
 
 const inter = Inter({
@@ -113,9 +114,11 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${sora.variable} ${jetbrainsMono.variable}`}>
       <body className="font-sans antialiased bg-background text-text-primary min-h-screen flex flex-col">
         <StructuredData />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <SectionNavigationProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </SectionNavigationProvider>
       </body>
     </html>
   );

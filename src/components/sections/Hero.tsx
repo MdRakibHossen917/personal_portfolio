@@ -1,7 +1,7 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { ArrowRight, Github, Linkedin, Mail } from 'lucide-react';
 import Container from '@/components/layout/Container';
+import SectionLink from '@/components/navigation/SectionLink';
 import { contactData } from '@/data/contact';
 
 interface HighlightCard {
@@ -112,20 +112,20 @@ export default function Hero() {
 
               {/* Call-to-Action Buttons */}
               <div className="flex flex-wrap items-center gap-3.5 sm:gap-4 mb-8 w-full sm:w-auto">
-                <Link
-                  href="/#projects"
+                <SectionLink
+                  href="/projects"
                   className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 sm:px-6 sm:py-3 text-sm font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-primary-hover focus:outline-hidden focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-[#070D1E]"
                 >
                   <span>Explore My Projects</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </Link>
+                </SectionLink>
 
-                <Link
-                  href="/#contact"
+                <SectionLink
+                  href="/contact"
                   className="inline-flex w-full sm:w-auto items-center justify-center rounded-lg border border-slate-700/80 bg-slate-800/80 px-5 py-2.5 sm:px-6 sm:py-3 text-sm font-semibold text-white shadow-xs transition-colors duration-200 hover:bg-slate-700/80 hover:border-slate-600 focus:outline-hidden focus:ring-2 focus:ring-slate-500 focus:ring-offset-2 focus:ring-offset-[#070D1E]"
                 >
                   <span>Contact Me</span>
-                </Link>
+                </SectionLink>
               </div>
 
               {/* Social Links */}

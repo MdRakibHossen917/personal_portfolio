@@ -91,7 +91,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         '@type': 'ListItem',
         position: 2,
         name: 'Projects',
-        item: 'https://mdrakibhossen.com/#projects',
+        item: 'https://mdrakibhossen.com/projects',
       },
       {
         '@type': 'ListItem',
@@ -142,7 +142,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 Home
               </Link>
               <span>/</span>
-              <Link href="/#projects" className="hover:text-primary transition-colors">
+              <Link href="/projects" className="hover:text-primary transition-colors">
                 Projects
               </Link>
               <span>/</span>
@@ -153,7 +153,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
             {/* Back Link */}
             <Link
-              href="/#projects"
+              href="/projects"
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-primary hover:text-primary-hover mb-8 transition-colors select-none"
             >
               <ArrowLeft className="h-4 w-4" />

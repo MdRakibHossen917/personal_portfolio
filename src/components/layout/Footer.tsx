@@ -1,21 +1,12 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
 import Container from './Container';
+import SectionLink from '@/components/navigation/SectionLink';
 import { contactData } from '@/data/contact';
+import { navItems } from '@/data/navigation';
 
-const navCol1 = [
-  { label: 'Home', href: '/#hero' },
-  { label: 'About', href: '/#about' },
-  { label: 'Experience', href: '/#experience' },
-  { label: 'Skills', href: '/#skills' },
-];
-
-const navCol2 = [
-  { label: 'Projects', href: '/#projects' },
-  { label: 'Services', href: '/#services' },
-  { label: 'Contact', href: '/#contact' },
-];
+const navCol1 = navItems.slice(0, 4);
+const navCol2 = navItems.slice(4);
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -29,8 +20,8 @@ export default function Footer() {
             {/* Left Column: Brand, Description & Social Links (~5 of 12 cols) */}
             <div className="md:col-span-5 flex flex-col items-start">
               {/* Brand Logo & Name */}
-              <Link
-                href="/#hero"
+              <SectionLink
+                href="/"
                 className="group flex items-center gap-3 transition-opacity hover:opacity-95"
               >
                 <div className="flex h-9 shrink-0 items-center justify-center rounded-xl bg-[#F8FAFC] px-2 shadow-xs">
@@ -45,7 +36,7 @@ export default function Footer() {
                 <span className="font-heading text-base font-bold leading-tight tracking-tight text-white group-hover:text-indigo-300 transition-colors">
                   Md Rakib Hossen
                 </span>
-              </Link>
+              </SectionLink>
 
               {/* Compact Description */}
               <p className="mt-3.5 mb-4 max-w-[280px] text-xs sm:text-[13px] leading-relaxed text-slate-300 font-sans">
@@ -95,26 +86,26 @@ export default function Footer() {
                 {/* Column 1 */}
                 <div className="flex flex-col gap-2">
                   {navCol1.map((item) => (
-                    <Link
+                    <SectionLink
                       key={item.href}
                       href={item.href}
                       className="text-xs sm:text-[13px] font-medium text-slate-300 hover:text-white transition-colors"
                     >
                       {item.label}
-                    </Link>
+                    </SectionLink>
                   ))}
                 </div>
 
                 {/* Column 2 */}
                 <div className="flex flex-col gap-2">
                   {navCol2.map((item) => (
-                    <Link
+                    <SectionLink
                       key={item.href}
                       href={item.href}
                       className="text-xs sm:text-[13px] font-medium text-slate-300 hover:text-white transition-colors"
                     >
                       {item.label}
-                    </Link>
+                    </SectionLink>
                   ))}
                 </div>
               </div>
@@ -134,14 +125,14 @@ export default function Footer() {
                 </div>
 
                 {/* Back to Top Button */}
-                <Link
-                  href="/#hero"
+                <SectionLink
+                  href="/"
                   aria-label="Back to top of page"
                   className="inline-flex items-center gap-1.5 rounded-lg bg-[#3A3F42] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#484F53] shadow-2xs select-none"
                 >
                   <span>Back to Top</span>
                   <ArrowUp className="h-3.5 w-3.5" />
-                </Link>
+                </SectionLink>
               </div>
             </div>
           </div>

@@ -39,7 +39,11 @@ export interface SkillCategory {
   skills: string[];
 }
 
+export type SectionId =
+  'hero' | 'about' | 'experience' | 'skills' | 'projects' | 'services' | 'contact';
+
 export interface NavItem {
+  id: SectionId;
   label: string;
   href: string;
 }
