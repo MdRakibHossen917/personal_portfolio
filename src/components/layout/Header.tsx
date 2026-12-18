@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Download, Menu, X } from 'lucide-react';
 import Container from './Container';
@@ -140,12 +141,17 @@ export default function Header() {
           <Link
             href="/#hero"
             aria-label="Md Rakib Hossen - Home"
-            className="group flex items-center transition-opacity hover:opacity-95"
+            className="group flex items-center transition-opacity hover:opacity-90"
             onClick={(e) => handleNavClick(e, '/#hero')}
           >
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-indigo-700 text-white shadow-xs">
-              <span className="font-heading text-sm font-extrabold tracking-tight">MR</span>
-            </div>
+            <Image
+              src="/images/logo.png"
+              alt="Md Rakib Hossen Logo"
+              width={54}
+              height={32}
+              priority
+              className="h-8 w-auto object-contain"
+            />
           </Link>
 
           {/* Center — Desktop Navigation */}

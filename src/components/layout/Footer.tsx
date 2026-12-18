@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
 import Container from './Container';
@@ -32,8 +33,14 @@ export default function Footer() {
                 href="/#hero"
                 className="group flex items-center gap-3 transition-opacity hover:opacity-95"
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-indigo-700 text-white shadow-xs">
-                  <span className="font-heading text-xs font-extrabold tracking-tight">MR</span>
+                <div className="flex h-9 shrink-0 items-center justify-center rounded-xl bg-[#F8FAFC] px-2 shadow-xs">
+                  <Image
+                    src="/images/logo.png"
+                    alt="Md Rakib Hossen Logo"
+                    width={40}
+                    height={24}
+                    className="h-5 w-auto object-contain"
+                  />
                 </div>
                 <span className="font-heading text-base font-bold leading-tight tracking-tight text-white group-hover:text-indigo-300 transition-colors">
                   Md Rakib Hossen
